@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo do Mario</title>
+    <link rel="shortcut icon" href="assets/imgs/Mario-ico.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="game-board">
+        <div class="hud">
+            <span>Dificuldade: <strong id="difficulty-label">Médio</strong></span>
+            <span>Pontos: <strong id="score">0</strong></span>
+            <span>Recorde: <strong id="best">0</strong></span>
+            <span>Clima: <strong id="weather-label">Dia</strong></span>
+            <button type="button" class="sound-btn" id="sound-btn" aria-label="Alternar som">Som: ON</button>
+        </div>
+        <img src="assets/imgs/clouds.png" class="cloud paused" alt="Nuvens">
+        <img src="assets/imgs/mario.gif" class="mario" alt="Mario">
+        <img src="assets/imgs/pipe.png" class="pipe paused" alt="Cano">
+    </div>
+
+    <!-- Tela inicial -->
+    <div class="overlay start-screen active" id="start-screen">
+        <div class="card">
+            <h1>Jogo do Mario</h1>
+            <p class="subtitle">Escolha a dificuldade para começar</p>
+
+            <div class="difficulty-options" role="group" aria-label="Nível de dificuldade">
+                <button type="button" class="diff-btn" data-difficulty="easy">Fácil</button>
+                <button type="button" class="diff-btn active" data-difficulty="medium">Médio</button>
+                <button type="button" class="diff-btn" data-difficulty="hard">Difícil</button>
+            </div>
+
+            <button type="button" class="primary-btn" id="start-btn">INICIAR JOGO</button>
+            <p class="hint">Pular: Espaço, Seta Cima ou Toque</p>
+        </div>
+    </div>
+
+    <!-- Tela de Game Over -->
+    <div class="overlay game-over" id="game-over-screen">
+        <div class="card">
+            <h2>Game Over</h2>
+            <div class="stats">
+                <p>Dificuldade: <strong id="final-difficulty">Médio</strong></p>
+                <p>Pontuação: <strong id="final-score">0</strong></p>
+                <p>Recorde: <strong id="final-best">0</strong></p>
+            </div>
+            <button type="button" class="primary-btn restart" id="restart-btn">REINICIAR</button>
+            <button type="button" class="secondary-btn" id="menu-btn">VOLTAR AO MENU</button>
+            <p class="hint">Aperte qualquer tecla ou toque na tela para reiniciar</p>
+        </div>
+    </div>
+</body>
+</html>
