@@ -25,6 +25,29 @@ body {
     position: relative;
     overflow: hidden;
     background: linear-gradient(#63c4eb, #E0F6FF);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    transition: background 0.9s ease, filter 0.9s ease;
+}
+
+.game-board.weather-sunset {
+    background: #d97742 url("assets/imgs/Finaldetarde.png") center bottom / cover no-repeat;
+}
+
+.game-board.weather-night {
+    background: #141b33 url("assets/imgs/Noite.png") center bottom / cover no-repeat;
+}
+
+.game-board.weather-rain {
+    background: #2f4858 url("assets/imgs/Chuva.png") center bottom / cover no-repeat;
+}
+
+.game-board.weather-sunset .cloud,
+.game-board.weather-night .cloud,
+.game-board.weather-rain .cloud {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .hud {
@@ -35,12 +58,28 @@ body {
     display: flex;
     gap: 16px;
     flex-wrap: wrap;
+    align-items: center;
     background: rgba(0, 0, 0, 0.6);
     color: #fff;
     padding: 8px 14px;
     border-radius: 8px;
     font-weight: bold;
     font-size: 14px;
+}
+
+.sound-btn {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.sound-btn:hover {
+    background: rgba(255, 255, 255, 0.28);
 }
 
 .pipe {
@@ -66,6 +105,7 @@ body {
     position: absolute;
     top: clamp(16px, 5vh, 64px);
     animation: cloud 20s infinite linear;
+    transition: opacity 0.4s ease;
 }
 
 .paused {
@@ -214,43 +254,4 @@ body {
     .pipe {
         width: 50px;
     }
-}
-.sound-btn {
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(255, 255, 255, 0.15);
-    color: #fff;
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-weight: bold;
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.sound-btn:hover {
-    background: rgba(255, 255, 255, 0.28);
-}
-.game-board {
-    transition: background-image 0.9s ease, background 0.9s ease, filter 0.9s ease;
-    background-size: cover;
-    background-position: center bottom;
-    background-repeat: no-repeat;
-}
-
-.game-board.weather-sunset {
-    background-image: url("assets/imgs/Finaldetarde.png");
-}
-
-.game-board.weather-night {
-    background-image: url("assets/imgs/Noite.png");
-}
-
-.game-board.weather-rain {
-    background-image: url("assets/imgs/Chuva.png");
-}
-
-.game-board.weather-sunset .cloud,
-.game-board.weather-night .cloud,
-.game-board.weather-rain .cloud {
-    opacity: 0;
-    pointer-events: none;
 }

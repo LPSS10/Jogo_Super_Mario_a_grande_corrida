@@ -159,6 +159,7 @@ const stopBgm = () => {
 };
 
 const updateSoundButton = () => {
+    if (!soundButton) return;
     soundButton.textContent = soundEnabled ? 'Som: ON' : 'Som: OFF';
 };
 
@@ -191,6 +192,7 @@ const setWeather = (weatherId) => {
 
 const randomizeWeather = () => {
     const pool = WEATHER_MODES.filter((w) => w.id !== 'day' && w.id !== currentWeather);
+    if (!pool.length) return;
     const chosen = pool[Math.floor(Math.random() * pool.length)];
     setWeather(chosen.id);
 };
@@ -370,7 +372,9 @@ const update = (now) => {
 
     if (currentIntScore >= nextWeatherThreshold) {
         randomizeWeather();
-        nextWeatherThreshold += WEATHER_STEP;
+        while (currentIntScore >= nextWeatherThreshold) {
+            nextWeatherThreshold += WEATHER_STEP;
+        }
     }
 
     if (elapsed > 0.5 && rectsOverlap(marioRect, pipeRect)) {
@@ -386,10 +390,10 @@ diffButtons.forEach((btn) => {
     btn.addEventListener('click', () => applyDifficulty(btn.dataset.difficulty));
 });
 
-soundButton.addEventListener('click', toggleSound);
-startButton.addEventListener('click', startGame);
-restartButton.addEventListener('click', startGame);
-menuButton.addEventListener('click', showMenu);
+soundButton?.addEventListener('click', toggleSound);
+startButton?.addEventListener('click', startGame);
+restartButton?.addEventListener('click', startGame);
+menuButton?.addEventListener('click', showMenu);
 
 document.addEventListener('keydown', (e) => {
     if (gameState === 'playing') {
@@ -422,7 +426,7 @@ document.addEventListener('touchstart', (e) => {
     }
 }, { passive: true });
 
-gameOverScreen.addEventListener('click', (e) => {
+gameOverScreen?.addEventListener('click', (e) => {
     if (e.target.closest('button')) return;
     if (performance.now() - gameOverAt < 450) return;
     startGame();
