@@ -19,6 +19,10 @@ Jogo de corrida infinita (*endless runner*) inspirado no Super Mario no navegado
 | :---: | :---: |
 | ![Demonstração 3 do jogo](assets/demo3.png) | ![Demonstração 4 do jogo](assets/demo4.png) |
 
+| Cenário / Tela 5 |
+| :---: |
+| ![Demonstração 5 do jogo](assets/demo5.png) |
+
 ## Funcionalidades
 
 - **Tela inicial com níveis de dificuldade:** escolha entre **Fácil**, **Médio** e **Difícil** (ajusta a velocidade dos canos e o multiplicador de pontuação)
@@ -48,5 +52,13 @@ Jogo_Super_Mario_a_grande_corrida/
     ├── demo2.png
     ├── demo3.png
     ├── demo4.png
+    ├── demo5.png
     └── imgs/
-      
+        ├── Mario-ico.ico
+        ├── clouds.png
+        ├── mario.gif
+        ├── pipe.png
+        ├── game-over.png
+        ├── Chuva.png
+        ├── Finaldetarde.png
+        └── Noite.png
