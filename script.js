@@ -181,9 +181,12 @@ const setWeather = (weatherId) => {
     const mode = WEATHER_MODES.find((w) => w.id === weatherId) || WEATHER_MODES[0];
     currentWeather = mode.id;
 
-    board.classList.remove('weather-sunset', 'weather-night', 'weather-rain');
-    if (mode.className) {
-        board.classList.add(mode.className);
+    if (board) {
+        board.classList.remove('weather-sunset', 'weather-night', 'weather-rain');
+        if (mode.className) {
+            board.classList.add(mode.className);
+        }
+        void board.offsetWidth;
     }
     if (weatherLabel) {
         weatherLabel.textContent = mode.label;
@@ -197,9 +200,12 @@ const randomizeWeather = () => {
     setWeather(chosen.id);
 };
 
+window.setWeather = setWeather;
+window.randomizeWeather = randomizeWeather;
+
 // --- Lógica do jogo ---
 localStorage.setItem(BEST_KEY, String(bestScore));
-bestEl.textContent = String(bestScore);
+if (bestEl) bestEl.textContent = String(bestScore);
 updateSoundButton();
 
 const getPipeDuration = () => {
@@ -210,16 +216,17 @@ const getPipeDuration = () => {
 const applyDifficulty = (difficulty) => {
     if (!DIFFICULTIES[difficulty]) return;
     currentDifficulty = difficulty;
-    difficultyLabel.textContent = DIFFICULTIES[difficulty].label;
+    if (difficultyLabel) difficultyLabel.textContent = DIFFICULTIES[difficulty].label;
 
     diffButtons.forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.difficulty === difficulty);
     });
 
-    board.style.setProperty('--pipe-duration', getPipeDuration());
+    if (board) board.style.setProperty('--pipe-duration', getPipeDuration());
 };
 
 const resetPipeAnimation = (pauseAfterReset = false) => {
+    if (!pipe || !board) return;
     pipe.classList.remove('paused');
     pipe.style.animation = 'none';
     pipe.style.left = '';
@@ -236,6 +243,7 @@ const resetPipeAnimation = (pauseAfterReset = false) => {
 const resetMarioVisuals = () => {
     clearTimeout(jumpTimeout);
     isJumping = false;
+    if (!mario) return;
     mario.classList.remove('jump');
     mario.src = 'assets/imgs/mario.gif';
     mario.style.width = '';
@@ -244,7 +252,7 @@ const resetMarioVisuals = () => {
 };
 
 const triggerJump = () => {
-    if (gameState !== 'playing' || isJumping) return;
+    if (gameState !== 'playing' || isJumping || !mario) return;
 
     isJumping = true;
     mario.classList.add('jump');
@@ -273,14 +281,14 @@ const startGame = () => {
     lastTime = 0;
     pipePassed = false;
     nextWeatherThreshold = WEATHER_FIRST_THRESHOLD;
-    scoreEl.textContent = '0';
+    if (scoreEl) scoreEl.textContent = '0';
 
     setWeather('day');
-    startScreen.classList.remove('active');
-    gameOverScreen.classList.remove('active');
+    startScreen?.classList.remove('active');
+    gameOverScreen?.classList.remove('active');
 
     resetMarioVisuals();
-    cloud.classList.remove('paused');
+    cloud?.classList.remove('paused');
     resetPipeAnimation(false);
 
     startBgm();
@@ -294,11 +302,11 @@ const showMenu = () => {
     nextWeatherThreshold = WEATHER_FIRST_THRESHOLD;
 
     setWeather('day');
-    gameOverScreen.classList.remove('active');
-    startScreen.classList.add('active');
+    gameOverScreen?.classList.remove('active');
+    startScreen?.classList.add('active');
 
     resetMarioVisuals();
-    cloud.classList.add('paused');
+    cloud?.classList.add('paused');
     resetPipeAnimation(true);
 };
 
@@ -308,23 +316,25 @@ const endGame = () => {
     gameState = 'gameover';
     gameOverAt = performance.now();
 
-    const pipeRect = pipe.getBoundingClientRect();
-    const boardRect = board.getBoundingClientRect();
-    const marioBottom = parseFloat(getComputedStyle(mario).bottom) || 0;
+    if (pipe && board && mario) {
+        const pipeRect = pipe.getBoundingClientRect();
+        const boardRect = board.getBoundingClientRect();
+        const marioBottom = parseFloat(getComputedStyle(mario).bottom) || 0;
 
-    pipe.classList.add('paused');
-    cloud.classList.add('paused');
+        pipe.classList.add('paused');
+        cloud?.classList.add('paused');
 
-    pipe.style.right = 'auto';
-    pipe.style.left = `${pipeRect.left - boardRect.left}px`;
+        pipe.style.right = 'auto';
+        pipe.style.left = `${pipeRect.left - boardRect.left}px`;
 
-    clearTimeout(jumpTimeout);
-    isJumping = false;
-    mario.classList.remove('jump');
-    mario.style.bottom = `${marioBottom}px`;
-    mario.src = 'assets/imgs/game-over.png';
-    mario.style.width = '70px';
-    mario.style.marginLeft = '35px';
+        clearTimeout(jumpTimeout);
+        isJumping = false;
+        mario.classList.remove('jump');
+        mario.style.bottom = `${marioBottom}px`;
+        mario.src = 'assets/imgs/game-over.png';
+        mario.style.width = '70px';
+        mario.style.marginLeft = '35px';
+    }
 
     const finalScore = Math.floor(score);
     const beatRecord = finalScore > bestScore;
@@ -332,17 +342,17 @@ const endGame = () => {
     if (beatRecord) {
         bestScore = finalScore;
         localStorage.setItem(BEST_KEY, String(bestScore));
-        bestEl.textContent = String(bestScore);
+        if (bestEl) bestEl.textContent = String(bestScore);
         sfxRecord();
     } else {
         sfxGameOver();
     }
 
-    finalDifficultyEl.textContent = DIFFICULTIES[currentDifficulty].label;
-    finalScoreEl.textContent = String(finalScore);
-    finalBestEl.textContent = String(bestScore);
+    if (finalDifficultyEl) finalDifficultyEl.textContent = DIFFICULTIES[currentDifficulty].label;
+    if (finalScoreEl) finalScoreEl.textContent = String(finalScore);
+    if (finalBestEl) finalBestEl.textContent = String(bestScore);
 
-    gameOverScreen.classList.add('active');
+    gameOverScreen?.classList.add('active');
 };
 
 const update = (now) => {
@@ -355,20 +365,22 @@ const update = (now) => {
     const mult = DIFFICULTIES[currentDifficulty].scoreMultiplier;
     score += dt * 10 * mult;
 
-    const marioRect = mario.getBoundingClientRect();
-    const pipeRect = pipe.getBoundingClientRect();
+    const marioRect = mario?.getBoundingClientRect();
+    const pipeRect = pipe?.getBoundingClientRect();
 
-    if (!pipePassed && pipeRect.right < marioRect.left) {
-        pipePassed = true;
-        score += 25 * mult;
-        sfxScore();
-    }
-    if (pipeRect.left > marioRect.right) {
-        pipePassed = false;
+    if (marioRect && pipeRect) {
+        if (!pipePassed && pipeRect.right < marioRect.left) {
+            pipePassed = true;
+            score += 25 * mult;
+            sfxScore();
+        }
+        if (pipeRect.left > marioRect.right) {
+            pipePassed = false;
+        }
     }
 
     const currentIntScore = Math.floor(score);
-    scoreEl.textContent = String(currentIntScore);
+    if (scoreEl) scoreEl.textContent = String(currentIntScore);
 
     if (currentIntScore >= nextWeatherThreshold) {
         randomizeWeather();
@@ -377,7 +389,7 @@ const update = (now) => {
         }
     }
 
-    if (elapsed > 0.5 && rectsOverlap(marioRect, pipeRect)) {
+    if (elapsed > 0.5 && marioRect && pipeRect && rectsOverlap(marioRect, pipeRect)) {
         endGame();
         return;
     }
@@ -433,7 +445,7 @@ gameOverScreen?.addEventListener('click', (e) => {
 });
 
 window.addEventListener('resize', () => {
-    board.style.setProperty('--pipe-duration', getPipeDuration());
+    if (board) board.style.setProperty('--pipe-duration', getPipeDuration());
 });
 
 applyDifficulty('medium');

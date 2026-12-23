@@ -8,6 +8,8 @@
 Jogo de corrida infinita (*endless runner*) inspirado no Super Mario no navegador, desenvolvido com **HTML5, CSS3 e JavaScript puro**. Conta com tela inicial, níveis de dificuldade, áudio via Web Audio API, recorde local e dinâmica de clima a partir de 600 pontos.
 
 > **Demonstração online:** [Jogar no GitHub Pages](https://lpss10.github.io/Jogo_Super_Mario_a_grande_corrida/)
+>
+> **Aviso importante sobre o GitHub Pages:** no momento, a troca automática de cenário a partir de 600 pontos **não está funcionando no GitHub Pages** (mesmo após sucessivos deploys e testes em aba anônima), enquanto localmente o comportamento ocorre. **Estou aceitando ajuda da comunidade para investigar e resolver esse problema de deploy/renderização.** Para a melhor experiência completa agora, **recomenda-se baixar e executar o jogo na máquina local**.
 
 ## Demonstração
 
@@ -29,7 +31,7 @@ Jogo de corrida infinita (*endless runner*) inspirado no Super Mario no navegado
 - **Tela de Game Over:** exibe dificuldade, pontuação final, recorde salvo no `localStorage` e atalho para voltar ao menu
 - **Reinício rápido:** no Game Over, reinicie clicando em **Reiniciar**, tocando na tela ou apertando qualquer tecla (após um curto intervalo de segurança)
 - **Cenário em tela cheia:** layout responsivo sem faixa preta inferior
-- **Clima dinâmico (a partir de 600 pontos):** começa de **Dia** e, a cada 600 pontos, sorteia entre **Final de tarde**, **Noite** e **Chuva** sem repetir o clima atual
+- **Clima dinâmico (a partir de 600 pontos):** começa de **Dia** e, a cada 600 pontos, sorteia entre **Final de tarde**, **Noite** e **Chuva** sem repetir o clima atual *(em investigação no GitHub Pages)*
 - **Áudio sem arquivos externos:** efeitos sonoros, música de fundo simples e botão **Som: ON/OFF** no HUD via **Web Audio API**
 
 ## Controles
@@ -39,27 +41,15 @@ Jogo de corrida infinita (*endless runner*) inspirado no Super Mario no navegado
 | Pular | `Espaço` ou `Seta para cima` | Toque na tela |
 | Reiniciar (Game Over) | Qualquer tecla | Toque na tela ou botão **Reiniciar** |
 
-## Estrutura do projeto
+## Como baixar e executar na máquina local (recomendado)
 
-```text
-Jogo_Super_Mario_a_grande_corrida/
-├── index.html
-├── style.css
-├── script.js
-├── README.md
-└── assets/
-    ├── demo1.png
-    ├── demo2.png
-    ├── demo3.png
-    ├── demo4.png
-    ├── demo5.png
-    ├── demo6.png
-    └── imgs/
-        ├── Mario-ico.ico
-        ├── clouds.png
-        ├── mario.gif
-        ├── pipe.png
-        ├── game-over.png
-        ├── Chuva.png
-        ├── Finaldetarde.png
-        └── Noite.png
+Como o GitHub Pages ainda apresenta falha na transição de cenário, siga um dos métodos abaixo para rodar localmente:
+
+### Opção 1: Baixar o ZIP pelo GitHub
+1. Acesse o repositório [LPSS10/Jogo_Super_Mario_a_grande_corrida](https://github.com/LPSS10/Jogo_Super_Mario_a_grande_corrida).
+2. Clique em **Code** → **Download ZIP**.
+3. Extraia a pasta no seu computador.
+4. Abra o `index.html` no navegador ou inicie um servidor local na pasta do projeto:
+   ```bash
+   # Com Python 3
+   python -m http.server 5500
