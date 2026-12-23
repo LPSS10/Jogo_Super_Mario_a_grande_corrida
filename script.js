@@ -15,6 +15,7 @@ const soundButton = document.querySelector('#sound-btn');
 const difficultyLabel = document.querySelector('#difficulty-label');
 const scoreEl = document.querySelector('#score');
 const bestEl = document.querySelector('#best');
+const weatherLabel = document.querySelector('#weather-label');
 
 const finalDifficultyEl = document.querySelector('#final-difficulty');
 const finalScoreEl = document.querySelector('#final-score');
@@ -41,12 +42,24 @@ const DIFFICULTIES = {
     }
 };
 
+const WEATHER_MODES = [
+    { id: 'day',    label: 'Dia',            className: '' },
+    { id: 'sunset', label: 'Final de tarde', className: 'weather-sunset' },
+    { id: 'night',  label: 'Noite',          className: 'weather-night' },
+    { id: 'rain',   label: 'Chuva',          className: 'weather-rain' }
+];
+
+const WEATHER_FIRST_THRESHOLD = 600;
+const WEATHER_STEP = 600;
+
 const BEST_KEY = 'mario_runner_best_v1';
 const SOUND_KEY = 'mario_runner_sound_v1';
 
 let bestScore = Math.floor(Number(localStorage.getItem(BEST_KEY) || 0));
 let soundEnabled = localStorage.getItem(SOUND_KEY) !== 'false';
 let currentDifficulty = 'medium';
+let currentWeather = 'day';
+let nextWeatherThreshold = WEATHER_FIRST_THRESHOLD;
 
 let gameState = 'menu'; // 'menu' | 'playing' | 'gameover'
 let score = 0;
@@ -162,6 +175,26 @@ const toggleSound = () => {
     }
 };
 
+// --- Clima dinâmico ---
+const setWeather = (weatherId) => {
+    const mode = WEATHER_MODES.find((w) => w.id === weatherId) || WEATHER_MODES[0];
+    currentWeather = mode.id;
+
+    board.classList.remove('weather-sunset', 'weather-night', 'weather-rain');
+    if (mode.className) {
+        board.classList.add(mode.className);
+    }
+    if (weatherLabel) {
+        weatherLabel.textContent = mode.label;
+    }
+};
+
+const randomizeWeather = () => {
+    const pool = WEATHER_MODES.filter((w) => w.id !== 'day' && w.id !== currentWeather);
+    const chosen = pool[Math.floor(Math.random() * pool.length)];
+    setWeather(chosen.id);
+};
+
 // --- Lógica do jogo ---
 localStorage.setItem(BEST_KEY, String(bestScore));
 bestEl.textContent = String(bestScore);
@@ -237,8 +270,10 @@ const startGame = () => {
     elapsed = 0;
     lastTime = 0;
     pipePassed = false;
+    nextWeatherThreshold = WEATHER_FIRST_THRESHOLD;
     scoreEl.textContent = '0';
 
+    setWeather('day');
     startScreen.classList.remove('active');
     gameOverScreen.classList.remove('active');
 
@@ -254,7 +289,9 @@ const showMenu = () => {
     cancelAnimationFrame(rafId);
     stopBgm();
     gameState = 'menu';
+    nextWeatherThreshold = WEATHER_FIRST_THRESHOLD;
 
+    setWeather('day');
     gameOverScreen.classList.remove('active');
     startScreen.classList.add('active');
 
@@ -328,7 +365,13 @@ const update = (now) => {
         pipePassed = false;
     }
 
-    scoreEl.textContent = String(Math.floor(score));
+    const currentIntScore = Math.floor(score);
+    scoreEl.textContent = String(currentIntScore);
+
+    if (currentIntScore >= nextWeatherThreshold) {
+        randomizeWeather();
+        nextWeatherThreshold += WEATHER_STEP;
+    }
 
     if (elapsed > 0.5 && rectsOverlap(marioRect, pipeRect)) {
         endGame();
@@ -390,36 +433,4 @@ window.addEventListener('resize', () => {
 });
 
 applyDifficulty('medium');
-const weatherLabel = document.querySelector('#weather-label');
-
-const WEATHER_MODES = [
-    { id: 'day',    label: 'Dia',            className: '' },
-    { id: 'sunset', label: 'Final de tarde', className: 'weather-sunset' },
-    { id: 'night',  label: 'Noite',          className: 'weather-night' },
-    { id: 'rain',   label: 'Chuva',          className: 'weather-rain' }
-];
-
-const WEATHER_FIRST_THRESHOLD = 600;
-const WEATHER_STEP = 600;
-
-let currentWeather = 'day';
-let nextWeatherThreshold = WEATHER_FIRST_THRESHOLD;
-
-const setWeather = (weatherId) => {
-    const mode = WEATHER_MODES.find((w) => w.id === weatherId) || WEATHER_MODES[0];
-    currentWeather = mode.id;
-
-    board.classList.remove('weather-sunset', 'weather-night', 'weather-rain');
-    if (mode.className) {
-        board.classList.add(mode.className);
-    }
-    if (weatherLabel) {
-        weatherLabel.textContent = mode.label;
-    }
-};
-
-const randomizeWeather = () => {
-    const pool = WEATHER_MODES.filter((w) => w.id !== 'day' && w.id !== currentWeather);
-    const chosen = pool[Math.floor(Math.random() * pool.length)];
-    setWeather(chosen.id);
-};
+setWeather('day');
